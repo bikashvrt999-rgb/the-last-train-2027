@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b13">
+<title>THE LAST TRAIN 2027 — A Journey Beyond Time</title>
+<style>
+:root{--gold:#e7bd72;--cream:#f3ead8;--muted:#a8a9b1;--night:#080b13}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--night);color:var(--cream);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+button{font:inherit}.grain{pointer-events:none;position:fixed;inset:0;z-index:20;opacity:.11;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 100%,#17243b 0%,#0a101d 48%,#05070d 100%)}
+.star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;opacity:.55;animation:twinkle 3s infinite alternate}@keyframes twinkle{to{opacity:.12;transform:scale(.5)}}
+header{position:fixed;z-index:30;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:17px 22px;background:linear-gradient(#05070dcc,transparent);font:10px Arial,sans-serif;letter-spacing:3px;color:#c6c3bd}
+.brand{color:var(--gold)}.sound{border:1px solid #ffffff33;background:#101522aa;color:#ddd;padding:9px 12px;border-radius:30px;font-size:10px;letter-spacing:1px}
+main{position:relative;z-index:1}.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 22px 45px;position:relative;overflow:hidden}
+.moon{position:absolute;width:min(58vw,330px);aspect-ratio:1;border-radius:50%;top:12%;left:50%;transform:translateX(-50%);background:radial-gradient(circle at 38% 35%,#fff2cb,#c99b5b 48%,#6e4d39 72%,transparent 73%);box-shadow:0 0 100px #d49c5740;opacity:.75}
+.station{position:absolute;bottom:0;left:0;right:0;height:34%;background:linear-gradient(180deg,transparent,#101521 18%,#07090f 100%);clip-path:polygon(0 38%,15% 23%,25% 30%,38% 10%,54% 28%,68% 12%,83% 30%,100% 18%,100% 100%,0 100%)}
+.track{position:absolute;bottom:0;left:50%;width:100%;height:22%;transform:translateX(-50%);background:linear-gradient(170deg,transparent 48%,#6e6c6a 49%,#111 50%,transparent 51%),linear-gradient(10deg,transparent 48%,#6e6c6a 49%,#111 50%,transparent 51%);opacity:.5}
+.kicker{font:10px Arial,sans-serif;letter-spacing:5px;color:var(--gold);text-transform:uppercase;margin-bottom:20px;position:relative}
+h1{font-size:clamp(42px,11vw,92px);line-height:.88;letter-spacing:-3px;font-weight:normal;margin:0;position:relative;text-shadow:0 5px 30px #000}
+h1 span{display:block;color:var(--gold);font-style:italic;font-size:.72em;letter-spacing:1px;margin-top:12px}
+.subtitle{font:11px Arial,sans-serif;letter-spacing:3px;color:#c3c1bd;margin:24px 0 34px;position:relative}
+.primary{border:1px solid var(--gold);color:#1b1711;background:var(--gold);padding:16px 25px;border-radius:2px;font:11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;position:relative;box-shadow:0 0 30px #d9aa5c25;cursor:pointer}
+.primary:active{transform:scale(.98)}.hint{font:9px Arial,sans-serif;letter-spacing:2px;color:#85858d;margin-top:18px;position:relative}
+section.chapter{min-height:90svh;display:flex;align-items:center;justify-content:center;padding:90px 24px;position:relative;text-align:center;border-top:1px solid #ffffff0b}
+.chapter-inner{max-width:650px}.number{font:10px Arial,sans-serif;letter-spacing:5px;color:var(--gold);margin-bottom:24px}
+.chapter h2{font-size:clamp(38px,9vw,68px);font-weight:normal;margin:0 0 20px;line-height:1}
+.chapter p{font-size:17px;line-height:1.8;color:#b9bac1;max-width:520px;margin:0 auto 30px}
+.choices{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.choice{background:#111827;border:1px solid #ffffff26;color:#eee;padding:12px 16px;border-radius:30px;font:11px Arial,sans-serif;letter-spacing:1px;cursor:pointer}.choice.selected{border-color:var(--gold);color:var(--gold);background:#2b2419}
+.train-scene{height:260px;max-width:650px;margin:30px auto 0;position:relative;overflow:hidden;background:linear-gradient(#111b2c,#080b13);border:1px solid #ffffff12}
+.train{position:absolute;bottom:43px;left:-80%;width:65%;height:90px;border-radius:8px 22px 5px 5px;background:linear-gradient(180deg,#4b5260,#161d2b 60%,#080b10);border-top:4px solid var(--gold);box-shadow:0 12px 30px #000}
+.train:before{content:"";position:absolute;top:18px;left:18px;right:18px;height:28px;background:repeating-linear-gradient(90deg,#e6c78a 0 34px,#182331 35px 45px);opacity:.75}
+.train:after{content:"";position:absolute;bottom:-9px;left:20px;width:13px;height:13px;border-radius:50%;background:#08090b;box-shadow:70px 0 #08090b,150px 0 #08090b,220px 0 #08090b}
+.moving .train{animation:arrive 5s ease-out forwards}@keyframes arrive{to{left:18%}}
+.light{position:absolute;bottom:75px;left:0;width:0;height:100px;background:linear-gradient(90deg,#e7bd7200,#e7bd7220,transparent);filter:blur(10px)}.moving .light{animation:beam 5s forwards}@keyframes beam{to{width:100%}}
+/* Cinematic train details and motion */
+.train-scene:before{content:"";position:absolute;left:0;right:0;bottom:30px;height:3px;background:linear-gradient(90deg,transparent,#b99a68,#333,#b99a68,transparent);box-shadow:0 9px 0 #24232a}
+.train{transition:filter .5s}
+.moving .train{animation:arrive 5s cubic-bezier(.18,.65,.25,1) forwards,trainGlow 1.5s 5s infinite alternate}
+@keyframes trainGlow{to{filter:drop-shadow(0 0 16px #e7bd7280)}}
+.train-scene .smoke{position:absolute;bottom:125px;left:8%;width:16px;height:16px;border-radius:50%;background:#aeb4c0;opacity:0;filter:blur(5px)}
+.moving .smoke{animation:smokeRise 3.2s 1.5s infinite}
+@keyframes smokeRise{0%{opacity:0;transform:translate(0,0) scale(.4)}35%{opacity:.25}100%{opacity:0;transform:translate(-30px,-100px) scale(4)}}
+.countdown{position:relative;display:flex;justify-content:center;gap:clamp(8px,3vw,22px);margin:8px 0 25px}
+.timebox{min-width:58px;padding:12px 8px;border:1px solid #e7bd7245;background:#0c111dcc;box-shadow:0 8px 30px #0005}
+.timebox strong{display:block;color:var(--gold);font:clamp(22px,5vw,34px) Georgia,serif;font-weight:normal;font-variant-numeric:tabular-nums}
+.timebox small{display:block;margin-top:5px;color:#92939c;font:8px Arial,sans-serif;letter-spacing:2px}
+.count-label{font:9px Arial,sans-serif;letter-spacing:3px;color:#c6b99e;margin-bottom:10px}
+.final{background:radial-gradient(ellipse at 50% 60%,#503a24 0%,#111522 42%,#07090f 75%)}
+.final h2{color:var(--gold);font-size:clamp(55px,14vw,110px);letter-spacing:-4px}
+footer{position:relative;z-index:2;text-align:center;padding:35px 15px 50px;color:#686b75;font:9px Arial,sans-serif;letter-spacing:3px}
+.fade{opacity:0;transform:translateY(22px);transition:opacity 1s,transform 1s}.fade.show{opacity:1;transform:none}
+.modal{position:fixed;inset:0;background:#03050bea;z-index:50;display:none;align-items:center;justify-content:center;padding:24px;text-align:center}.modal.open{display:flex}.modalbox{max-width:480px}.modal h3{font-size:38px;font-weight:normal;color:var(--gold)}.modal p{color:#bbb;line-height:1.7}.close{margin-top:18px;background:none;border:1px solid #ffffff55;color:#eee;padding:12px 22px}
+@media(min-width:700px){.hero{min-height:100vh}.chapter{min-height:100vh}}
+
+/* V3 — cinematic atmosphere */
+body:after{content:"";position:fixed;inset:0;z-index:18;pointer-events:none;background:radial-gradient(ellipse at center,transparent 38%,#02040b99 100%);mix-blend-mode:multiply}
+#aurora{position:fixed;inset:-20% -30%;z-index:0;pointer-events:none;opacity:.38;filter:blur(38px);background:conic-gradient(from 210deg at 48% 45%,transparent 0 12%,#164e5680 17%,#1e315c88 24%,transparent 31% 48%,#72502a55 55%,transparent 62%);animation:auroraDrift 22s ease-in-out infinite alternate}
+@keyframes auroraDrift{from{transform:translate3d(-4%,1%,0) rotate(-8deg) scale(1)}to{transform:translate3d(5%,-3%,0) rotate(9deg) scale(1.15)}}
+.moon{animation:moonPulse 7s ease-in-out infinite alternate}
+@keyframes moonPulse{to{box-shadow:0 0 145px #d49c5760,0 0 240px #d49c5720;filter:brightness(1.13)}}
+.hero:after{content:"";position:absolute;bottom:0;left:0;right:0;height:28%;pointer-events:none;background:linear-gradient(0deg,#05070d 0%,transparent 100%)}
+.hero>*:not(.station):not(.track){z-index:2}
+h1{text-shadow:0 0 12px #e7bd7220,0 10px 40px #000}
+h1 span{animation:titleShimmer 5s ease-in-out infinite alternate}
+@keyframes titleShimmer{to{text-shadow:0 0 22px #e7bd7270,0 0 60px #e7bd7230}}
+.primary{overflow:hidden;transition:transform .25s,box-shadow .25s}
+.primary:before{content:"";position:absolute;top:-80%;left:-40%;height:260%;width:25%;background:#fff8;transform:rotate(24deg);transition:left .7s}
+.primary:hover{transform:translateY(-3px);box-shadow:0 0 35px #d9aa5c60}
+.primary:hover:before{left:130%}
+.chapter{isolation:isolate}
+.chapter:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.22;background:radial-gradient(ellipse at 50% 50%,#25344b 0%,transparent 65%)}
+.chapter-inner{position:relative}
+.chapter h2{text-shadow:0 8px 30px #0008}
+.choice{transition:all .25s}
+.choice:hover{transform:translateY(-3px);border-color:#e7bd72aa}
+.choice.selected{box-shadow:0 0 22px #e7bd7225, inset 0 0 18px #e7bd7210}
+.train-scene{box-shadow:0 18px 60px #0009,inset 0 0 50px #0008}
+.train-scene:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#080b13aa,transparent 25% 75%,#080b13aa),linear-gradient(0deg,#05070d88,transparent 45%)}
+.train{z-index:2}
+.train .headlamp{position:absolute;right:-8px;top:39px;width:12px;height:12px;border-radius:50%;background:#fff5c8;box-shadow:0 0 12px 5px #ffe4a0,0 0 65px 25px #e7bd7266}
+.train .windows{position:absolute;top:18px;left:18px;right:18px;height:28px;background:repeating-linear-gradient(90deg,#e6c78a 0 34px,#182331 35px 45px)}
+.rail-glow{position:absolute;bottom:35px;left:0;right:0;height:2px;background:#e7bd72;box-shadow:0 0 18px 4px #e7bd7260;opacity:.45}
+.spark{position:absolute;bottom:35px;width:3px;height:3px;border-radius:50%;background:#f5d99b;box-shadow:0 0 10px #f5d99b;opacity:0}
+.moving .spark{animation:sparkFly 1.5s linear infinite}
+@keyframes sparkFly{0%{opacity:0;transform:translate(0,0) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(100px,-35px) scale(0)}}
+.shooting-star{position:fixed;z-index:1;top:12%;left:-20%;width:130px;height:1px;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,#fff,#d8e8ff);transform:rotate(-22deg);filter:drop-shadow(0 0 5px #fff)}
+.shooting-star.fly{animation:shoot 1.25s ease-out}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(-22deg)}10%{opacity:1}100%{opacity:0;transform:translate(125vw,45vh) rotate(-22deg)}}
+.modal{backdrop-filter:blur(12px)}
+.modalbox{padding:30px 24px;border:1px solid #e7bd7250;background:linear-gradient(145deg,#151a25,#080b13);box-shadow:0 25px 90px #000}
+.modal h3{text-shadow:0 0 30px #e7bd7240}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<div id="stars"></div><div id="aurora"></div><div class="shooting-star" id="shootingStar"></div><div class="grain"></div>
+<header><div class="brand">A CINEMATIC EXPERIENCE</div><button class="sound" id="sound">SOUND: OFF</button></header>
+<main>
+<section class="hero" id="home">
+<div class="moon"></div><div class="station"></div><div class="track"></div>
+<div class="kicker">One night. One journey. A thousand memories.</div>
+<h1>THE LAST<br>TRAIN <span>2027</span></h1>
+<div class="subtitle">A JOURNEY BEYOND TIME</div>
+<div class="count-label">THE NEW YEAR ARRIVES IN</div>
+<div class="countdown" aria-label="Countdown to 2027">
+<div class="timebox"><strong id="days">00</strong><small>DAYS</small></div>
+<div class="timebox"><strong id="hours">00</strong><small>HOURS</small></div>
+<div class="timebox"><strong id="minutes">00</strong><small>MINUTES</small></div>
+<div class="timebox"><strong id="seconds">00</strong><small>SECONDS</small></div>
+</div>
+<button class="primary" id="begin">BOARD THE TRAIN</button>
+<div class="hint">USE HEADPHONES · SCROLL TO EXPLORE</div>
+</section>
+<section class="chapter" id="departure"><div class="chapter-inner fade">
+<div class="number">CHAPTER 01 · DEPARTURE</div><h2>Every ending<br>has a platform.</h2>
+<p>Somewhere between what we leave behind and what waits ahead, a journey begins. Take a breath. The last train of the year is waiting.</p>
+<div class="train-scene" id="trainScene"><div class="light"></div><div class="smoke"></div><div class="smoke" style="left:15%;animation-delay:.8s"></div><div class="rail-glow"></div><i class="spark" style="left:28%"></i><i class="spark" style="left:44%;animation-delay:.4s"></i><i class="spark" style="left:62%;animation-delay:.8s"></i><div class="train"><div class="headlamp"></div></div></div>
+</div></section>
+<section class="chapter"><div class="chapter-inner fade">
+<div class="number">CHAPTER 02 · WHAT WE CARRY</div><h2>Not everything<br>fits in a suitcase.</h2>
+<p>We carry the laughter, the lessons, the names we still whisper, and the strength we never knew we had.</p>
+<div class="choices" data-group="carry"><button class="choice">MEMORIES</button><button class="choice">LESSONS</button><button class="choice">PEOPLE</button><button class="choice">DREAMS</button></div>
+</div></section>
+<section class="chapter"><div class="chapter-inner fade">
+<div class="number">CHAPTER 03 · THE WINDOW</div><h2>Look how far<br>you have come.</h2>
+<p>Outside the window, the old year becomes a blur of lights. You made it through days you once thought you could not.</p>
+<div class="choices" data-group="feeling"><button class="choice">I SURVIVED</button><button class="choice">I GREW</button><button class="choice">I'M STILL TRYING</button></div>
+</div></section>
+<section class="chapter"><div class="chapter-inner fade">
+<div class="number">CHAPTER 04 · THE UNWRITTEN</div><h2>The next page<br>is yours.</h2>
+<p>No promises that everything will be easy. Just a fresh page, another chance, and the courage to begin again.</p>
+<div class="choices" data-group="wish"><button class="choice">PEACE</button><button class="choice">COURAGE</button><button class="choice">LOVE</button><button class="choice">A NEW BEGINNING</button></div>
+</div></section>
+<section class="chapter final"><div class="chapter-inner fade">
+<div class="number">THE JOURNEY CONTINUES</div><h2>HELLO<br>2027.</h2>
+<p id="finalMessage">May the next chapter be kinder, brighter, and truly yours.</p>
+<button class="primary" id="ticket">CREATE MY JOURNEY TICKET</button>
+<div class="hint">THE LAST TRAIN · NEW YEAR SPECIAL</div>
+</div></section>
+</main>
+<footer>MADE FOR THE ONES WHO KEEP MOVING FORWARD · 2027</footer>
+<div class="modal" id="modal"><div class="modalbox"><div class="number">YOUR NEXT CHAPTER</div><h3>ONE MORE JOURNEY.</h3><p id="ticketText">You are not late. You are on your way.</p><button class="close" id="close">BACK TO THE JOURNEY</button></div></div>
+<script>
+const stars=document.getElementById('stars');for(let i=0;i<75;i++){let s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';stars.appendChild(s)}
+const begin=document.getElementById('begin');begin.addEventListener('click',()=>{document.getElementById('departure').scrollIntoView({behavior:'smooth'});document.getElementById('trainScene').classList.add('moving');setTimeout(arrivalChime,4800)});
+// Occasional shooting star for a deeper night-sky atmosphere
+const shooting=document.getElementById('shootingStar');
+function shoot(){shooting.classList.remove('fly');void shooting.offsetWidth;shooting.classList.add('fly');}
+setTimeout(shoot,1800);setInterval(shoot,10500);
+// Gentle pointer/touch parallax on the moon (disabled for reduced-motion users)
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const moon=document.querySelector('.moon');
+ window.addEventListener('pointermove',e=>{
+  const dx=(e.clientX/window.innerWidth-.5)*10,dy=(e.clientY/window.innerHeight-.5)*8;
+  moon.style.marginLeft=dx+'px';moon.style.marginTop=dy+'px';
+ },{passive:true});
+}
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.2});document.querySelectorAll('.fade').forEach(el=>obs.observe(el));
+document.querySelectorAll('.choices').forEach(group=>group.querySelectorAll('.choice').forEach(btn=>btn.addEventListener('click',()=>{group.querySelectorAll('.choice').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected')})));
+// Live countdown to the start of 2027 (local device time)
+const target=new Date(2027,0,1,0,0,0).getTime();
+function updateCountdown(){const diff=Math.max(0,target-Date.now()),sec=Math.floor(diff/1000);const values={days:Math.floor(sec/86400),hours:Math.floor(sec%86400/3600),minutes:Math.floor(sec%3600/60),seconds:sec%60};Object.entries(values).forEach(([id,v])=>document.getElementById(id).textContent=String(v).padStart(2,'0'));if(diff===0)document.querySelector('.count-label').textContent='WELCOME TO 2027';}
+updateCountdown();setInterval(updateCountdown,1000);
+// Original synthesized station ambience; starts only after tapping SOUND
+let sound=false,ctx,master,hum1,hum2;
+function startStationSound(){ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();master=ctx.createGain();master.gain.value=.0001;master.connect(ctx.destination);hum1=ctx.createOscillator();hum2=ctx.createOscillator();const low=ctx.createGain(),high=ctx.createGain();low.gain.value=.35;high.gain.value=.08;hum1.type='sine';hum1.frequency.value=55;hum2.type='triangle';hum2.frequency.value=110.2;hum1.connect(low);hum2.connect(high);low.connect(master);high.connect(master);hum1.start();hum2.start();master.gain.exponentialRampToValueAtTime(.025,ctx.currentTime+1.8);}
+function stopStationSound(){if(master&&ctx){master.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.5);setTimeout(()=>{try{hum1.stop();hum2.stop()}catch(e){}},600);}}
+document.getElementById('sound').onclick=()=>{sound=!sound;document.getElementById('sound').textContent='SOUND: '+(sound?'ON':'OFF');if(sound)startStationSound();else stopStationSound();};
+function arrivalChime(){if(!sound||!ctx)return;[523.25,659.25,783.99].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,ctx.currentTime+i*.18);g.gain.exponentialRampToValueAtTime(.055,ctx.currentTime+i*.18+.04);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+i*.18+.75);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+i*.18);o.stop(ctx.currentTime+i*.18+.8);});}
+
+document.getElementById('ticket').onclick=()=>{let vals=[...document.querySelectorAll('.choice.selected')].map(x=>x.textContent);let msg=vals.length?'You carry '+vals.join(', ')+'. Your next chapter begins with '+(vals[vals.length-1])+'.':'You are not late. You are on your way.';document.getElementById('ticketText').textContent=msg;document.getElementById('modal').classList.add('open')};
+document.getElementById('close').onclick=()=>document.getElementById('modal').classList.remove('open');
+</script>
+</body></html>
